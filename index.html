@@ -492,13 +492,39 @@
     100%{opacity:0;transform:translate(-50%,-120%) scale(1)}
   }
 
+  /* ---------- fuller page: balloons and little bears everywhere ---------- */
+  .fillers{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  .fl{
+    position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);opacity:var(--o,1);
+    animation:flFloat var(--d,14s) ease-in-out var(--delay,0s) infinite alternate;
+  }
+  .fl svg{display:block;width:100%;height:100%;overflow:visible}
+  .fl.bal{height:calc(var(--s) * 1.3)}
+  .fl.ted svg{fill:var(--bear);filter:drop-shadow(0 5px 9px rgba(70,26,38,.16))}
+  .fl.ted svg .soft{fill:#f7e6d3}
+  .fl.ted svg .dark{fill:#4a2f36}
+  .fl.bal svg{filter:drop-shadow(0 5px 9px rgba(70,26,38,.12))}
+  .fillers .fl.bal{opacity:calc(var(--o,.3) * 1.4);width:calc(var(--s) * 1.2);height:calc(var(--s) * 1.56)}
+  @keyframes flFloat{
+    from{transform:translate3d(0,0,0) rotate(var(--r1,-4deg))}
+    to{transform:translate3d(var(--dx,12px),-22px,0) rotate(var(--r2,4deg))}
+  }
+  /* pieces inside the dark panels, behind the words */
+  .panel > .deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+  /* a small row of bears and balloons between the sections */
+  .teddyrow{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,2vw,12px);margin:clamp(10px,3vw,20px) 0 0;padding:0 clamp(4px,2vw,10px)}
+  .teddyrow .fl{position:relative;left:auto;top:auto;width:var(--s);height:var(--s);animation:rowBob var(--d,7s) ease-in-out var(--delay,0s) infinite alternate}
+  .teddyrow .fl.bal{height:calc(var(--s) * 1.3)}
+  .teddyrow .fl svg{filter:drop-shadow(0 6px 10px rgba(70,26,38,.18))}
+  @keyframes rowBob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .bgm{animation:none!important;opacity:1}
     .bgm.playing::before{animation:none;display:none}
     .intro-in,.intro-heart svg,.intro-heart::after,.intro-txt,.cue svg,.closing .heartline svg.mid{animation:none!important}
     .glow,.spot{animation:none!important}
-    .bob,.petal,.bokeh i,.balloon,.cur{animation:none!important}
+    .bob,.petal,.bokeh i,.balloon,.cur,.fl{animation:none!important}
     .petals,.balloon,.cur{display:none}
     .env-letter,.env-flap,.env-seal{transition:none}
     .msg.typing::after{display:none}
@@ -573,6 +599,11 @@
   <span class="balloon" style="--x:34%;--s:19px;--o:.24;--d:46s;--delay:-22s;--sway:-16px"><svg><use href="#balloon"/></svg></span>
   <span class="balloon" style="--x:63%;--s:23px;--o:.26;--d:41s;--delay:-15s;--sway:18px"><svg><use href="#balloon"/></svg></span>
   <span class="balloon" style="--x:86%;--s:16px;--o:.22;--d:52s;--delay:-33s;--sway:-14px"><svg><use href="#balloon"/></svg></span>
+  <span class="balloon" style="--x:5%;--s:21px;--o:.26;--d:44s;--delay:-12s;--sway:22px;color:#d4af6a"><svg><use href="#balloon"/></svg></span>
+  <span class="balloon" style="--x:22%;--s:15px;--o:.22;--d:49s;--delay:-27s;--sway:-18px;color:#e18aa0"><svg><use href="#balloon"/></svg></span>
+  <span class="balloon" style="--x:46%;--s:24px;--o:.2;--d:40s;--delay:-9s;--sway:16px"><svg><use href="#balloon"/></svg></span>
+  <span class="balloon" style="--x:74%;--s:18px;--o:.24;--d:47s;--delay:-19s;--sway:-20px;color:#d4af6a"><svg><use href="#balloon"/></svg></span>
+  <span class="balloon" style="--x:95%;--s:20px;--o:.22;--d:43s;--delay:-36s;--sway:14px;color:#e18aa0"><svg><use href="#balloon"/></svg></span>
 </div>
 
 <div class="drift" aria-hidden="true">
@@ -589,12 +620,35 @@
   <span class="bob bear" style="--x:92%;--y:55%;--s:37px;--o:.26;--d:17s;--delay:-13s;--dx:12px;--r1:-4deg;--r2:5deg"><svg><use href="#teddy"/></svg></span>
   <span class="bob heart" style="--x:87%;--y:82%;--s:20px;--o:.38;--d:10.5s;--delay:-6s;--dx:-12px;--r1:4deg;--r2:-7deg"><svg><use href="#heart"/></svg></span>
   <span class="bob heart" style="--x:62%;--y:96%;--s:16px;--o:.34;--d:11.5s;--delay:-10s;--dx:10px;--r1:-6deg;--r2:5deg"><svg><use href="#heart"/></svg></span>
+  <span class="bob bear" style="--x:13%;--y:24%;--s:34px;--o:.26;--d:15.5s;--delay:-9s;--dx:14px;--r1:-4deg;--r2:5deg"><svg><use href="#teddy"/></svg></span>
+  <span class="bob bear" style="--x:80%;--y:72%;--s:28px;--o:.24;--d:13.5s;--delay:-2s;--dx:-12px;--r1:5deg;--r2:-5deg"><svg><use href="#teddy"/></svg></span>
+  <span class="bob bear" style="--x:39%;--y:80%;--s:22px;--o:.2;--d:17s;--delay:-14s;--dx:10px;--r1:4deg;--r2:-4deg"><svg><use href="#teddy"/></svg></span>
+</div>
+
+<div class="fillers" aria-hidden="true">
+  <span class="fl bal" style="--x:88%;--y:1.5%;--s:22px;--o:.3;color:#e18aa0;--d:15s;--delay:-3s;--dx:-12px"><svg><use href="#balloon"/></svg></span>
+  <span class="fl ted" style="--x:2%;--y:3%;--s:46px;--o:.5;--d:13s;--delay:-2s;--dx:10px;--r1:-6deg;--r2:5deg"><svg><use href="#teddy"/></svg></span>
+  <span class="fl bal" style="--x:5%;--y:9%;--s:20px;--o:.34;color:#d4af6a;--d:18s;--delay:-9s;--dx:14px"><svg><use href="#balloon"/></svg></span>
+  <span class="fl ted" style="--x:89%;--y:8%;--s:34px;--o:.38;--d:16s;--delay:-6s;--dx:-14px;--r1:5deg;--r2:-6deg"><svg><use href="#teddy"/></svg></span>
+  <span class="fl bal" style="--x:91%;--y:18%;--s:26px;--o:.3;color:#c95f74;--d:20s;--delay:-11s;--dx:-10px"><svg><use href="#balloon"/></svg></span>
+  <span class="fl ted" style="--x:1%;--y:22%;--s:26px;--o:.34;--d:12s;--delay:-4s;--dx:12px;--r1:-4deg;--r2:6deg"><svg><use href="#teddy"/></svg></span>
+  <span class="fl bal" style="--x:3%;--y:33%;--s:18px;--o:.36;color:#e18aa0;--d:17s;--delay:-7s;--dx:16px"><svg><use href="#balloon"/></svg></span>
+  <span class="fl ted" style="--x:90%;--y:34%;--s:30px;--o:.3;--d:15s;--delay:-3s;--dx:-12px;--r1:6deg;--r2:-5deg"><svg><use href="#teddy"/></svg></span>
+  <span class="fl bal" style="--x:89%;--y:47%;--s:22px;--o:.32;color:#d4af6a;--d:19s;--delay:-13s;--dx:-16px"><svg><use href="#balloon"/></svg></span>
+  <span class="fl ted" style="--x:2%;--y:50%;--s:38px;--o:.32;--d:14s;--delay:-8s;--dx:14px;--r1:-5deg;--r2:4deg"><svg><use href="#teddy"/></svg></span>
+  <span class="fl bal" style="--x:6%;--y:60%;--s:20px;--o:.3;color:#c95f74;--d:16s;--delay:-5s;--dx:12px"><svg><use href="#balloon"/></svg></span>
+  <span class="fl ted" style="--x:88%;--y:63%;--s:24px;--o:.34;--d:12.5s;--delay:-10s;--dx:-10px;--r1:4deg;--r2:-6deg"><svg><use href="#teddy"/></svg></span>
+  <span class="fl bal" style="--x:2%;--y:73%;--s:24px;--o:.3;color:#e18aa0;--d:18s;--delay:-2s;--dx:10px"><svg><use href="#balloon"/></svg></span>
+  <span class="fl ted" style="--x:90%;--y:78%;--s:32px;--o:.3;--d:15s;--delay:-6s;--dx:-14px;--r1:-6deg;--r2:5deg"><svg><use href="#teddy"/></svg></span>
+  <span class="fl bal" style="--x:5%;--y:87%;--s:18px;--o:.32;color:#d4af6a;--d:17s;--delay:-12s;--dx:14px"><svg><use href="#balloon"/></svg></span>
+  <span class="fl ted" style="--x:3%;--y:95%;--s:28px;--o:.28;--d:13s;--delay:-4s;--dx:10px;--r1:5deg;--r2:-4deg"><svg><use href="#teddy"/></svg></span>
+  <span class="fl bal" style="--x:88%;--y:93%;--s:22px;--o:.3;color:#c95f74;--d:19s;--delay:-9s;--dx:-12px"><svg><use href="#balloon"/></svg></span>
 </div>
 
 <div id="prog" aria-hidden="true"></div>
 
 <audio id="bgm" loop preload="auto" playsinline>
-  <source src="song.mp3" type="audio/mpeg">
+  <source src="sana-helwa.mp3" type="audio/mpeg">
 </audio>
 <button id="bgmBtn" class="bgm paused hidden" type="button" aria-pressed="false" aria-label="تشغيل الموسيقى">
   <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
@@ -619,6 +673,12 @@
       <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg>
       <svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
 
+      <div class="deco" aria-hidden="true">
+        <span class="fl bal" style="--x:4%;--y:5%;--s:22px;--o:.3;color:#d4af6a;--d:16s;--delay:-4s;--dx:10px"><svg><use href="#balloon"/></svg></span>
+        <span class="fl bal" style="--x:86%;--y:3%;--s:26px;--o:.3;color:#e18aa0;--d:18s;--delay:-8s;--dx:-12px"><svg><use href="#balloon"/></svg></span>
+        <span class="fl ted" style="--x:3%;--y:72%;--s:38px;--o:.26;--d:14s;--delay:-3s;--dx:10px;--r1:-5deg;--r2:5deg"><svg><use href="#teddy"/></svg></span>
+        <span class="fl ted" style="--x:85%;--y:68%;--s:30px;--o:.24;--d:15s;--delay:-7s;--dx:-10px;--r1:5deg;--r2:-5deg"><svg><use href="#teddy"/></svg></span>
+      </div>
       <div class="orn" aria-hidden="true"><span></span><svg><use href="#heart"/></svg><span></span></div>
       <h1>كل سنه وانت طيبه</h1>
       <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
@@ -627,6 +687,14 @@
     </div>
     <div class="cue" aria-hidden="true"><svg><use href="#heart"/></svg></div>
   </section>
+
+  <div class="teddyrow" aria-hidden="true">
+    <span class="fl bal" style="--s:18px;--o:.55;color:#d4af6a;--d:6.4s;--delay:-1s"><svg><use href="#balloon"/></svg></span>
+    <span class="fl ted" style="--s:24px;--o:.6;--d:7.2s;--delay:-3s"><svg><use href="#teddy"/></svg></span>
+    <span class="fl ted" style="--s:40px;--o:.72;--d:8.1s;--delay:-2s"><svg><use href="#teddy"/></svg></span>
+    <span class="fl ted" style="--s:24px;--o:.6;--d:7.6s;--delay:-4.2s"><svg><use href="#teddy"/></svg></span>
+    <span class="fl bal" style="--s:18px;--o:.55;color:#c95f74;--d:6.8s;--delay:-5s"><svg><use href="#balloon"/></svg></span>
+  </div>
 
   <section class="photos">
     <div class="sect-orn reveal" aria-hidden="true"><span></span><svg><use href="#sprig"/></svg><span></span></div>
@@ -648,6 +716,14 @@
     </button>
   </section>
 
+  <div class="teddyrow" aria-hidden="true">
+    <span class="fl bal" style="--s:16px;--o:.55;color:#c95f74;--d:6.6s;--delay:-2.2s"><svg><use href="#balloon"/></svg></span>
+    <span class="fl bal" style="--s:24px;--o:.62;color:#e18aa0;--d:7.4s;--delay:-1s"><svg><use href="#balloon"/></svg></span>
+    <span class="fl ted" style="--s:34px;--o:.7;--d:8.4s;--delay:-3.4s"><svg><use href="#teddy"/></svg></span>
+    <span class="fl bal" style="--s:24px;--o:.62;color:#d4af6a;--d:7.1s;--delay:-4.6s"><svg><use href="#balloon"/></svg></span>
+    <span class="fl bal" style="--s:16px;--o:.55;color:#e18aa0;--d:6.2s;--delay:-5.4s"><svg><use href="#balloon"/></svg></span>
+  </div>
+
   <section class="closing reveal">
     <div class="panel">
       <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg>
@@ -655,6 +731,12 @@
       <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg>
       <svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
       <div class="orn" aria-hidden="true"><span></span><svg><use href="#heart"/></svg><span></span></div>
+      <div class="deco" aria-hidden="true">
+        <span class="fl ted" style="--x:3%;--y:6%;--s:34px;--o:.24;--d:13s;--delay:-2s;--dx:10px;--r1:-5deg;--r2:5deg"><svg><use href="#teddy"/></svg></span>
+        <span class="fl ted" style="--x:87%;--y:11%;--s:28px;--o:.22;--d:15s;--delay:-6s;--dx:-10px;--r1:5deg;--r2:-5deg"><svg><use href="#teddy"/></svg></span>
+        <span class="fl bal" style="--x:89%;--y:68%;--s:22px;--o:.28;color:#c95f74;--d:17s;--delay:-9s;--dx:-12px"><svg><use href="#balloon"/></svg></span>
+        <span class="fl bal" style="--x:4%;--y:64%;--s:20px;--o:.24;color:#d4af6a;--d:19s;--delay:-5s;--dx:10px"><svg><use href="#balloon"/></svg></span>
+      </div>
 
       <div class="popballoons">
         <button class="pb" type="button" aria-label="بالون" style="color:#c95f74"><svg viewBox="0 0 40 58" aria-hidden="true"><path d="M20 2c9 0 15 7 15 16 0 9-7 17-15 17S5 27 5 18C5 9 11 2 20 2z" fill="currentColor"/><path d="M17 35h6l-3 6z" fill="currentColor" opacity=".8"/><path d="M20 41c0 6 6 7 5 14" stroke="#d4af6a" stroke-width="1.2" fill="none"/></svg></button>
