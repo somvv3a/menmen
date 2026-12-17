@@ -1337,6 +1337,8 @@
       entries.forEach(function(e){ document.body.classList.toggle('on-photos', e.isIntersecting); });
     }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
     io.observe(photos);
+    var song = document.querySelector('.songsec');   // keep the floating buttons off the player too
+    if(song) io.observe(song);
   })();
 
   /* balloons that pop */
