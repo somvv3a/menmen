@@ -960,6 +960,15 @@
       }, 90);
     }
 
+    function tryPlay(){
+      try{ player.playVideo(); }catch(e){}
+      setTimeout(function(){                  // one more try if it did not take
+        var st = -1;
+        try{ st = player.getPlayerState(); }catch(e){}
+        if(st !== 1 && st !== 3 && !userPaused){ try{ player.playVideo(); }catch(e){} }
+      }, 900);
+    }
+
     function playNow(){
       if(!ready || !player) return;
       userPaused = false;
@@ -967,16 +976,18 @@
       if(finished){                       // he asked for it again after the two minutes
         finished = false;
         clearLimit();
-        try{ player.seekTo(0, true); }catch(e){}
         try{ player.setVolume(100); }catch(e){}
+        try{ player.seekTo(0, true); }catch(e){}
+        setTimeout(tryPlay, 350);
+      } else {
+        tryPlay();
       }
-      try{ player.playVideo(); }catch(e){}
       clearTimeout(guard);
       guard = setTimeout(function(){
         var st = -1;
         try{ st = player.getPlayerState(); }catch(e){}
         if(st !== 1 && st !== 3 && !userPaused) showBar();
-      }, 2600);
+      }, 3200);
     }
 
     window.__songRestart = function(){
@@ -990,6 +1001,7 @@
 
     function onReady(){
       ready = true;
+      window.__yt = player;
       btn.classList.remove('hidden');
       if(tapped) playNow();
     }
