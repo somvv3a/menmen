@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fff4ef">
+<title>كل سنه وانت طيبه</title>
+<meta property="og:title" content="كل سنه وانت طيبه">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+  :root{
+    --ink:#4a3238;
+    --rose:#a23e5c;
+    --gold:#c9a06a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:clamp(16px,5vw,48px);
+    font-family:"Amiri","Geeza Pro","Noto Naskh Arabic","Times New Roman",serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 800px at 85% -10%, #ffe8e1 0%, rgba(255,232,225,0) 60%),
+      radial-gradient(900px 700px at 5% 110%, #ffe4d6 0%, rgba(255,228,214,0) 62%),
+      linear-gradient(160deg,#fff9f6 0%,#fdeee8 48%,#fbe5e4 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* slow breathing glow */
+  .glow{
+    position:fixed;
+    inset:-20vmax;
+    z-index:0;
+    pointer-events:none;
+    background:
+      radial-gradient(closest-side at 30% 35%, rgba(255,205,190,.55), rgba(255,205,190,0) 70%),
+      radial-gradient(closest-side at 70% 65%, rgba(255,225,205,.5), rgba(255,225,205,0) 70%);
+    animation:breathe 28s ease-in-out infinite alternate;
+  }
+  @keyframes breathe{
+    from{transform:scale(1) translate3d(0,0,0);opacity:.75}
+    to{transform:scale(1.12) translate3d(0,-2%,0);opacity:1}
+  }
+  /* floating hearts */
+  .hearts{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .h{
+    position:absolute;
+    bottom:-6vh;
+    left:var(--l);
+    width:var(--s);
+    height:var(--s);
+    opacity:0;
+    animation:floatUp var(--d) linear var(--delay) infinite;
+    will-change:transform,opacity;
+  }
+  .h svg{display:block;width:100%;height:100%;fill:#e08ba0}
+  @keyframes floatUp{
+    0%{transform:translate3d(0,0,0);opacity:0}
+    12%{opacity:var(--o)}
+    88%{opacity:var(--o)}
+    100%{transform:translate3d(var(--dx),-112vh,0);opacity:0}
+  }
+  .card{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:560px;
+    padding:clamp(26px,7vw,54px) clamp(20px,6vw,46px);
+    border-radius:clamp(20px,6vw,32px);
+    background:linear-gradient(180deg,rgba(255,255,255,.93),rgba(255,251,249,.87));
+    border:1px solid rgba(201,160,106,.28);
+    box-shadow:0 26px 60px -30px rgba(150,80,90,.4),0 2px 10px rgba(150,80,90,.06);
+    animation:rise 1.5s cubic-bezier(.2,.75,.25,1) .05s both;
+  }
+  .orn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin:0 0 clamp(14px,4vw,22px);
+    animation:rise 1.3s cubic-bezier(.2,.75,.25,1) .3s both;
+  }
+  .orn span{
+    display:block;
+    height:1px;
+    width:clamp(30px,11vw,66px);
+    background:linear-gradient(90deg,rgba(201,160,106,0),var(--gold));
+  }
+  .orn span:last-child{background:linear-gradient(90deg,var(--gold),rgba(201,160,106,0))}
+  .orn svg{width:15px;height:15px;fill:var(--gold);opacity:.9}
+  h1{
+    margin:0 0 clamp(14px,4vw,22px);
+    font-size:clamp(1.95rem,8.8vw,3.15rem);
+    font-weight:700;
+    line-height:1.5;
+    text-align:center;
+    color:var(--rose);
+    animation:rise 1.4s cubic-bezier(.2,.75,.25,1) .45s both;
+  }
+  p{
+    margin:0;
+    font-size:clamp(1.12rem,5.1vw,1.4rem);
+    line-height:2.05;
+    text-align:center;
+    color:var(--ink);
+    animation:rise 1.6s cubic-bezier(.2,.75,.25,1) .8s both;
+  }
+  @keyframes rise{
+    from{opacity:0;transform:translate3d(0,18px,0)}
+    to{opacity:1;transform:translate3d(0,0,0)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .glow,.h,.card,.orn,h1,p{animation:none!important}
+    .card,.orn,h1,p{opacity:1;transform:none}
+    .hearts{display:none}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="heart" viewBox="0 0 24 24">
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+  </symbol>
+</svg>
+
+<div class="glow" aria-hidden="true"></div>
+
+<div class="hearts" aria-hidden="true">
+  <span class="h" style="--l:5%;--s:14px;--o:.22;--d:31s;--delay:-4s;--dx:34px"><svg><use href="#heart"/></svg></span>
+  <span class="h" style="--l:17%;--s:22px;--o:.18;--d:38s;--delay:-19s;--dx:-28px"><svg><use href="#heart"/></svg></span>
+  <span class="h" style="--l:31%;--s:11px;--o:.26;--d:27s;--delay:-11s;--dx:22px"><svg><use href="#heart"/></svg></span>
+  <span class="h" style="--l:46%;--s:18px;--o:.16;--d:42s;--delay:-27s;--dx:-40px"><svg><use href="#heart"/></svg></span>
+  <span class="h" style="--l:60%;--s:12px;--o:.24;--d:29s;--delay:-8s;--dx:30px"><svg><use href="#heart"/></svg></span>
+  <span class="h" style="--l:74%;--s:24px;--o:.15;--d:36s;--delay:-23s;--dx:-24px"><svg><use href="#heart"/></svg></span>
+  <span class="h" style="--l:88%;--s:13px;--o:.23;--d:33s;--delay:-14s;--dx:18px"><svg><use href="#heart"/></svg></span>
+</div>
+
+<main class="card">
+  <div class="orn" aria-hidden="true"><span></span><svg><use href="#heart"/></svg><span></span></div>
+  <h1>كل سنه وانت طيبه</h1>
+  <p>يا احلي منمن في حياتي واحن حد في حياتي ويخليكي ليا يارب وميحرمني منك ابدااا والسنه الجايه تكوني دبلتي في اسدك</p>
+</main>
+</body>
+</html>
