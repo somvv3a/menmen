@@ -537,7 +537,9 @@
       linear-gradient(160deg,#5f2739 0%,#4a1b2c 55%,#3a1322 100%);
     transition:opacity .5s ease,visibility .5s ease;
   }
-  .player-card.playing .yt-cover{opacity:0;visibility:hidden;pointer-events:none}
+  .yt-play .ic-pause{display:none}
+  .player-card.playing .yt-play .ic-play{display:none}
+  .player-card.playing .yt-play .ic-pause{display:block}
   .yt-play{
     width:clamp(46px,12vw,56px);height:clamp(46px,12vw,56px);border-radius:50%;display:grid;place-items:center;
     border:1px solid rgba(212,175,106,.7);background:linear-gradient(180deg,rgba(255,252,246,.97),rgba(246,232,212,.9));
@@ -829,9 +831,10 @@
         <div id="ytPlayer"></div>
         <div class="yt-cover" id="ytCover">
           <button id="ytPlay" class="yt-play" type="button" aria-label="شغّل الأغنية">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
           </button>
-          <span class="yt-hint">دوس تشغّل الأغنية</span>
+          <span class="yt-hint" id="ytHint">دوس تشغّل الأغنية</span>
         </div>
       </div>
     </div>
@@ -928,6 +931,9 @@
     function setPlayingUI(on){
       window.__songPlaying = !!on;
       if(card) card.classList.toggle('playing', !!on);
+      var hint = document.getElementById('ytHint');
+      if(hint) hint.textContent = on ? 'الأغنية شغالة ♪' : 'دوس تشغّل الأغنية';
+      if(ytPlay) ytPlay.setAttribute('aria-label', on ? 'إيقاف الأغنية' : 'تشغيل الأغنية');
       btn.classList.toggle('playing', !!on);
       btn.classList.toggle('paused', !on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -1034,7 +1040,10 @@
     if(ytPlay){
       ytPlay.addEventListener('click', function(e){
         e.preventDefault(); e.stopPropagation();
-        playNow();
+        var st = -1;
+        try{ st = player.getPlayerState(); }catch(err){}
+        if(st === 1){ userPaused = true; try{ player.pauseVideo(); }catch(err){} }
+        else { playNow(); }
       });
     }
     if(barBtn){
