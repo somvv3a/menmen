@@ -563,6 +563,22 @@
   }
   .playbar button:active{transform:scale(.96)}
 
+  /* ---------- since 7 October ---------- */
+  .since{
+    display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;
+    margin:clamp(16px,4.5vw,24px) auto 0;
+    font-family:"Amiri",serif;color:var(--wine);
+  }
+  .since-k{font-size:clamp(12px,3.4vw,14px);opacity:.72}
+  .since-v{font-size:clamp(13px,3.8vw,16px)}
+  .since-v b{font-size:clamp(18px,5.4vw,23px);font-weight:700;color:var(--wine-deep);margin:0 2px}
+  .since i{display:block;width:1px;height:14px;background:rgba(184,134,47,.5)}
+  /* ---------- closing note ---------- */
+  .closing-note{
+    margin:clamp(14px,4vw,20px) auto 0;max-width:32ch;text-align:center;
+    font-family:"Amiri",serif;font-size:clamp(1rem,4.6vw,1.2rem);line-height:2;color:#f6e6d2;
+  }
+  .restart-row{display:flex;justify-content:center;margin:clamp(16px,4.5vw,26px) 0 0}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .bgm{animation:none!important;opacity:1}
@@ -755,6 +771,12 @@
       <figure class="shot" role="button" tabindex="0" aria-label="صورة ٨" style="--i:7"><span class="fill" style="background-image:url(j8.jpg)" aria-hidden="true"></span><img src="j8.jpg" width="760" height="570" alt="" loading="lazy" decoding="async"></figure>
     </div>
 
+    <div class="since" aria-label="من ٧ أكتوبر ٢٠٢٦">
+      <span class="since-k">من ٧ أكتوبر ٢٠٢٦</span>
+      <i aria-hidden="true"></i>
+      <span class="since-v"><b id="sinceDays">72</b> يوم <span id="sinceHours">و 0 ساعة</span></span>
+    </div>
+
     <button id="slideBtn" class="slide-btn" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
       <span>عرض الصور</span>
@@ -820,6 +842,7 @@
         <svg class="mid"><use href="#heart"/></svg>
         <svg><use href="#heart"/></svg>
       </div>
+      <p class="closing-note">وجودك في حياتي أحلى حاجة حصلتلي، ويا رب تفضلي جنبي كل سنة.</p>
       <div class="orn b" aria-hidden="true"><span></span><svg><use href="#heart"/></svg><span></span></div>
     </div>
   </section>
@@ -839,6 +862,10 @@
       </div>
     </div>
   </section>
+
+  <div class="restart-row">
+    <button id="restartBtn" class="replay" type="button">من الأول ♥</button>
+  </div>
 
   <footer aria-hidden="true"><svg><use href="#heart"/></svg></footer>
 </main>
@@ -996,6 +1023,16 @@
         if(st !== 1 && st !== 3 && !userPaused) showBar();
       }, 3200);
     }
+
+    window.__songReset = function(){
+      if(!ready || !player) return;
+      userPaused = true;
+      clearLimit();
+      finished = false;
+      try{ player.pauseVideo(); }catch(e){}
+      try{ player.seekTo(0, true); }catch(e){}
+      setPlayingUI(false);
+    };
 
     window.__songRestart = function(){
       if(!ready || !player) return;
@@ -1384,6 +1421,41 @@
       if(window.__songRestart) window.__songRestart();
       if(window.__typeStart) window.__typeStart();
       if(window.__reveal) window.__reveal(true);
+      var r = btn.getBoundingClientRect();
+      if(window.__burst) window.__burst(r.left + r.width / 2, r.top + r.height / 2);
+    });
+  })();
+
+  /* days since 7 October 2026, counting live */
+  (function(){
+    var start = new Date(2026, 9, 7, 0, 0, 0);     // 7 October 2026, local midnight
+    var dEl = document.getElementById('sinceDays');
+    var hEl = document.getElementById('sinceHours');
+    if(!dEl || !hEl) return;
+    function tick(){
+      var ms = Date.now() - start.getTime();
+      if(ms < 0) ms = 0;
+      var days = Math.floor(ms / 86400000);
+      var hours = Math.floor(ms / 3600000) % 24;
+      dEl.textContent = days;
+      hEl.textContent = 'و ' + hours + ' ساعة';
+    }
+    tick();
+    setInterval(tick, 60000);
+  })();
+
+  /* from the top: back to the envelope and the start */
+  (function(){
+    var btn = document.getElementById('restartBtn');
+    var intro = document.getElementById('intro');
+    if(!btn || !intro) return;
+    btn.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      if(window.__songReset) window.__songReset();
+      intro.classList.remove('open', 'gone');
+      intro.style.display = '';
+      intro.style.opacity = '';
+      if(window.__typeStart) setTimeout(function(){ window.__typeStart(); }, 400);
       var r = btn.getBoundingClientRect();
       if(window.__burst) window.__burst(r.left + r.width / 2, r.top + r.height / 2);
     });
