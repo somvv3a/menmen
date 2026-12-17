@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap">
+<script src="https://www.youtube.com/iframe_api" async></script>
 <style>
   :root{
     --ink:#43262e;
@@ -1004,6 +1005,7 @@
       window.__yt = player;
       btn.classList.remove('hidden');
       if(tapped) playNow();
+      if(window.__kickPending){ window.__kickPending = false; }
     }
 
     window.onYouTubeIframeAPIReady = function(){
@@ -1024,11 +1026,9 @@
       });
     };
 
-    (function loadApi(){
-      var tag = document.createElement('script');
-      tag.src = 'https://www.youtube.com/iframe_api';
-      tag.async = true;
-      document.head.appendChild(tag);
+    // the API script is in <head>; if it has already loaded, build the player now
+    (function buildIfPossible(){
+      if(window.YT && window.YT.Player){ window.onYouTubeIframeAPIReady(); }
     })();
 
     if(ytPlay){
@@ -1075,15 +1075,38 @@
 
     window.__burst = burst;
 
+    function kickFromGesture(){
+      // called synchronously inside the tap: muted play is always allowed, then sound on
+      if(!player || !ready){ tapped = true; return; }
+      userPaused = false;
+      hideBar();
+      if(finished){
+        finished = false;
+        clearLimit();
+        try{ player.seekTo(0, true); }catch(e){}
+      }
+      try{ player.mute(); }catch(e){}
+      try{ player.playVideo(); }catch(e){}
+      try{ player.unMute(); }catch(e){}
+      try{ player.setVolume(100); }catch(e){}
+      clearTimeout(guard);
+      guard = setTimeout(function(){
+        var st = -1, muted = true;
+        try{ st = player.getPlayerState(); }catch(e){}
+        try{ muted = player.isMuted(); }catch(e){}
+        if(st !== 1 && st !== 3 && !userPaused){ showBar(); }
+        else if(muted){ try{ player.unMute(); player.setVolume(100); }catch(e){} }
+      }, 2500);
+    }
+
     function openPage(ev){
       if(intro.classList.contains('gone') || intro.classList.contains('open')) return;
+      kickFromGesture();                 // first thing, while the tap is still live
       var x = window.innerWidth / 2, y = window.innerHeight / 2;
       if(ev && ev.clientX){ x = ev.clientX; y = ev.clientY; }
       intro.classList.add('open');
       if(window.__burst){ var ir = intro.getBoundingClientRect(); window.__burst(ir.left + ir.width/2, ir.top + ir.height/2 - 10); }
       burst(x, y);
-      tapped = true;
-      playNow();                          // inside the tap, so the phone lets it play
       setTimeout(function(){ intro.classList.add('gone'); }, 880);
       setTimeout(function(){ intro.style.display = 'none'; }, 1950);
       setTimeout(function(){
