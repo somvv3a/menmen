@@ -1362,14 +1362,18 @@
   (function(){
     var photos = document.querySelector('.photos');
     if(!photos || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ document.body.classList.toggle('on-photos', e.isIntersecting); });
-    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
-    io.observe(photos);
+    var targets = [photos];
     var song = document.querySelector('.songsec');   // keep the floating buttons off the player too
-    if(song) io.observe(song);
+    if(song) targets.push(song);
     var vids = document.querySelector('.videos');    // ...and off the videos
-    if(vids) io.observe(vids);
+    if(vids) targets.push(vids);
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ e.target.__seen = e.isIntersecting; });
+      var any = false;
+      targets.forEach(function(t){ if(t.__seen) any = true; });
+      document.body.classList.toggle('on-photos', any);
+    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+    targets.forEach(function(t){ io.observe(t); });
   })();
 
   /* balloons that pop */
