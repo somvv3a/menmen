@@ -71,7 +71,6 @@
     background:
       radial-gradient(closest-side at 26% 30%, rgba(255,193,142,.5), rgba(255,193,142,0) 70%),
       radial-gradient(closest-side at 74% 70%, rgba(255,216,170,.45), rgba(255,216,170,0) 70%);
-    animation:breathe 26s ease-in-out infinite alternate;
   }
   @keyframes breathe{
     from{transform:scale(1);opacity:.7}
@@ -80,7 +79,8 @@
 
   /* scroll progress */
   #prog{
-    position:fixed;top:0;right:0;height:3px;width:0;z-index:8;
+    position:fixed;top:0;left:0;height:3px;width:100%;z-index:8;
+    transform:scaleX(0);transform-origin:0 50%;
     background:linear-gradient(90deg,var(--gold-deep),var(--gold),#f0d9a8);
     box-shadow:0 0 12px rgba(212,175,106,.7);
   }
@@ -119,7 +119,7 @@
   .bokeh i{
     position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;
     background:radial-gradient(circle at 35% 35%,rgba(255,236,206,.85),rgba(255,214,160,.15) 70%);
-    filter:blur(6px);opacity:var(--o);
+    opacity:var(--o);
     animation:drift-soft var(--d) ease-in-out var(--delay) infinite alternate;
   }
   @keyframes drift-soft{
@@ -224,8 +224,8 @@
     outline-offset:-5px;
     transition:transform .8s cubic-bezier(.2,.75,.25,1),box-shadow .8s ease,opacity .9s ease;
   }
-  .shot{background:#2a1622}
-  .shot .fill{position:absolute;inset:-14%;z-index:0;background-size:cover;background-position:center;background-repeat:no-repeat;filter:blur(22px) brightness(.6) saturate(.95);transform:scale(1.14)}
+  .shot{background-color:#2a1622;background-size:cover;background-position:center;background-repeat:no-repeat}
+  .shot::before{content:"";position:absolute;inset:0;z-index:0;background:rgba(42,22,34,.28)}
   .shot img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;transition:transform 1.4s cubic-bezier(.2,.75,.25,1)}
   .shot::after{
     content:"";position:absolute;inset:0;pointer-events:none;
@@ -265,6 +265,15 @@
   .js .vgrid.in .clip:nth-child(5){transition-delay:.32s}
   .js .vgrid.in .clip:nth-child(6){transition-delay:.4s}
   .js .vgrid.in .clip:nth-child(7){transition-delay:.48s}
+  @media (max-width:700px){
+    .glow{display:none}
+    .fillers .fl:nth-child(even){display:none}
+    .teddyrow .fl:nth-child(n+4){display:none}
+    .petals .petal:nth-child(n+4){display:none}
+    .bokeh i:nth-child(n+3){display:none}
+    .drift .bob:nth-child(n+5){display:none}
+    .panel .deco .fl:nth-child(n+3){display:none}
+  }
   @media (prefers-reduced-motion:reduce){ .js .vgrid .clip{opacity:1;transform:none;transition:none} }
 
   /* ---------- cake ---------- */
@@ -341,8 +350,7 @@
   /* ---------- lightbox ---------- */
   .lb{
     position:fixed;inset:0;z-index:40;display:grid;place-items:center;
-    background:rgba(43,15,26,.94);
-    -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+    background:rgba(40,13,23,.97);
     opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s ease;
     padding:clamp(14px,4vw,40px);
   }
@@ -522,10 +530,10 @@
   }
   .fl svg{display:block;width:100%;height:100%;overflow:visible}
   .fl.bal{height:calc(var(--s) * 1.3)}
-  .fl.ted svg{fill:var(--bear);filter:drop-shadow(0 5px 9px rgba(70,26,38,.16))}
+  .fl.ted svg{fill:var(--bear)}
   .fl.ted svg .soft{fill:#f7e6d3}
   .fl.ted svg .dark{fill:#4a2f36}
-  .fl.bal svg{filter:drop-shadow(0 5px 9px rgba(70,26,38,.12))}
+  .fl.bal svg{}
   .fillers .fl.bal{opacity:calc(var(--o,.3) * 1.4);width:calc(var(--s) * 1.2);height:calc(var(--s) * 1.56)}
   @keyframes flFloat{
     from{transform:translate3d(0,0,0) rotate(var(--r1,-4deg))}
@@ -537,7 +545,6 @@
   .teddyrow{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,2vw,12px);margin:clamp(10px,3vw,20px) 0 0;padding:0 clamp(4px,2vw,10px)}
   .teddyrow .fl{position:relative;left:auto;top:auto;width:var(--s);height:var(--s);animation:rowBob var(--d,7s) ease-in-out var(--delay,0s) infinite alternate}
   .teddyrow .fl.bal{height:calc(var(--s) * 1.3)}
-  .teddyrow .fl svg{filter:drop-shadow(0 6px 10px rgba(70,26,38,.18))}
   @keyframes rowBob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
 
   /* ---------- the song: official player ---------- */
@@ -782,15 +789,15 @@
     <div class="sect-orn reveal" aria-hidden="true"><span></span><svg><use href="#sprig"/></svg><span></span></div>
 
     <div class="grid">
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ١" style="--i:0"><span class="fill" style="background-image:url(n1.jpg)" aria-hidden="true"></span><img src="n1.jpg" width="1050" height="1400" alt="" decoding="async"></figure>
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٢" style="--i:1"><span class="fill" style="background-image:url(n2.jpg)" aria-hidden="true"></span><img src="n2.jpg" width="1400" height="1050" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٣" style="--i:2"><span class="fill" style="background-image:url(n3.jpg)" aria-hidden="true"></span><img src="n3.jpg" width="1050" height="1400" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٤" style="--i:3"><span class="fill" style="background-image:url(n4.jpg)" aria-hidden="true"></span><img src="n4.jpg" width="1050" height="1400" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٥" style="--i:4"><span class="fill" style="background-image:url(n5.jpg)" aria-hidden="true"></span><img src="n5.jpg" width="1050" height="1400" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٦" style="--i:5"><span class="fill" style="background-image:url(n6.jpg)" aria-hidden="true"></span><img src="n6.jpg" width="1050" height="1400" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٧" style="--i:6"><span class="fill" style="background-image:url(n7.jpg)" aria-hidden="true"></span><img src="n7.jpg" width="1400" height="1050" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٨" style="--i:7"><span class="fill" style="background-image:url(n8.jpg)" aria-hidden="true"></span><img src="n8.jpg" width="788" height="1400" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٩" style="--i:8"><span class="fill" style="background-image:url(n9.jpg)" aria-hidden="true"></span><img src="n9.jpg" width="799" height="1400" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ١" style="--i:0;background-image:url(b1.jpg)"><img src="n1.jpg" width="1050" height="1400" alt="" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٢" style="--i:1;background-image:url(b2.jpg)"><img src="n2.jpg" width="1400" height="1050" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٣" style="--i:2;background-image:url(b3.jpg)"><img src="n3.jpg" width="1050" height="1400" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٤" style="--i:3;background-image:url(b4.jpg)"><img src="n4.jpg" width="1050" height="1400" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٥" style="--i:4;background-image:url(b5.jpg)"><img src="n5.jpg" width="1050" height="1400" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٦" style="--i:5;background-image:url(b6.jpg)"><img src="n6.jpg" width="1050" height="1400" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٧" style="--i:6;background-image:url(b7.jpg)"><img src="n7.jpg" width="1400" height="1050" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٨" style="--i:7;background-image:url(b8.jpg)"><img src="n8.jpg" width="788" height="1400" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٩" style="--i:8;background-image:url(b9.jpg)"><img src="n9.jpg" width="799" height="1400" alt="" loading="lazy" decoding="async"></figure>
     </div>
 
     <div class="since" aria-label="من ٧ أكتوبر ٢٠٢٦">
@@ -816,13 +823,13 @@
   <section class="videos" aria-label="فيديوهات">
     <div class="sect-orn" aria-hidden="true"><span></span><svg><use href="#sprig"/></svg><span></span></div>
     <div class="vgrid">
-      <div class="clip"><video src="v1.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="فيديو ١"></video></div>
-      <div class="clip"><video src="v2.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="فيديو ٢"></video></div>
-      <div class="clip"><video src="v3.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="فيديو ٣"></video></div>
-      <div class="clip"><video src="v4.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="فيديو ٤"></video></div>
-      <div class="clip"><video src="v5.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="فيديو ٥"></video></div>
-      <div class="clip"><video src="v6.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="فيديو ٦"></video></div>
-      <div class="clip"><video src="v7.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="فيديو ٧"></video></div>
+      <div class="clip"><video muted loop playsinline preload="none" data-src="v1.mp4" data-poster="p1.jpg" disablepictureinpicture aria-label="فيديو ١"></video></div>
+      <div class="clip"><video muted loop playsinline preload="none" data-src="v2.mp4" data-poster="p2.jpg" disablepictureinpicture aria-label="فيديو ٢"></video></div>
+      <div class="clip"><video muted loop playsinline preload="none" data-src="v3.mp4" data-poster="p3.jpg" disablepictureinpicture aria-label="فيديو ٣"></video></div>
+      <div class="clip"><video muted loop playsinline preload="none" data-src="v4.mp4" data-poster="p4.jpg" disablepictureinpicture aria-label="فيديو ٤"></video></div>
+      <div class="clip"><video muted loop playsinline preload="none" data-src="v5.mp4" data-poster="p5.jpg" disablepictureinpicture aria-label="فيديو ٥"></video></div>
+      <div class="clip"><video muted loop playsinline preload="none" data-src="v6.mp4" data-poster="p6.jpg" disablepictureinpicture aria-label="فيديو ٦"></video></div>
+      <div class="clip"><video muted loop playsinline preload="none" data-src="v7.mp4" data-poster="p7.jpg" disablepictureinpicture aria-label="فيديو ٧"></video></div>
     </div>
   </section>
 
@@ -955,12 +962,15 @@
     var prog = document.getElementById('prog');
     var spot = document.querySelector('.spot');
     var glow = document.querySelector('.glow');
-    var ticking = false;
+    var ticking = false, max = 1;
+    function measure(){ max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); }
+    measure();
+    window.addEventListener('resize', measure, {passive:true});
+    window.addEventListener('orientationchange', measure, {passive:true});
     function frame(){
       var y = window.pageYOffset || 0;
-      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      var p = Math.min(1, y / max);
-      if(prog) prog.style.width = (p * 100).toFixed(2) + '%';
+      var p = y / max; if(p > 1) p = 1;
+      if(prog) prog.style.transform = 'scaleX(' + p.toFixed(3) + ')';
       if(!reduced){
         if(spot) spot.style.transform = 'translate3d(0,' + (-30 + p * 60).toFixed(1) + 'vh,0)';
         if(glow) glow.style.transform = 'translate3d(0,' + (y * -0.03).toFixed(1) + 'px,0)';
@@ -1265,34 +1275,52 @@
     }, {passive:true});
   })();
 
-  /* the little videos: quiet, looping, only while they are on screen */
+  /* the little videos: quiet, looping, and only the one on screen ever plays */
   (function(){
     var clips = [].slice.call(document.querySelectorAll('.clip video'));
     if(!clips.length) return;
-    function play(v){
-      v.muted = true;                        // they never make a sound
-      try{ var p = v.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
-    }
-    function pause(v){ try{ v.pause(); }catch(e){} }
     clips.forEach(function(v){ v.muted = true; v.loop = true; v.volume = 0; });
-    if(!('IntersectionObserver' in window)){ clips.forEach(play); return; }
-    var io = new IntersectionObserver(function(entries){
+    function load(v){
+      if(v.__loaded) return;
+      v.__loaded = true;
+      if(v.dataset.poster) v.poster = v.dataset.poster;
+      v.preload = 'auto';
+      if(v.dataset.src) v.src = v.dataset.src;
+    }
+    function play(v){ v.muted = true; var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+    function pause(v){ try{ v.pause(); }catch(e){} }
+    if(!('IntersectionObserver' in window)){ clips.forEach(function(v){ load(v); play(v); }); return; }
+
+    var near = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ load(e.target); near.unobserve(e.target); } });
+    }, { rootMargin:'320px 0px', threshold:0 });
+    clips.forEach(function(v){ near.observe(v); });
+
+    var seen = clips.map(function(){ return 0; });
+    var playing = null;
+    var pick = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
-        if(e.isIntersecting && e.intersectionRatio >= 0.3) play(e.target);
-        else pause(e.target);
+        var i = clips.indexOf(e.target);
+        if(i > -1) seen[i] = e.isIntersecting ? e.intersectionRatio : 0;
       });
-    }, { threshold:[0, 0.3, 0.7] });
-    clips.forEach(function(v){ io.observe(v); });
-    var grids = [].slice.call(document.querySelectorAll('.vgrid'));
-    if(grids.length && 'IntersectionObserver' in window){
-      var gio = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); gio.unobserve(e.target); } });
-      }, { threshold:0.06, rootMargin:'0px 0px -8% 0px' });
-      grids.forEach(function(g){ gio.observe(g); });
-    } else { grids.forEach(function(g){ g.classList.add('in'); }); }
-    document.addEventListener('visibilitychange', function(){
-      if(document.hidden) clips.forEach(pause);
-    });
+      var best = -1, bestR = 0.55;
+      seen.forEach(function(r, i){ if(r > bestR){ bestR = r; best = i; } });
+      clips.forEach(function(v, i){ if(i !== best) pause(v); });
+      if(best > -1){ load(clips[best]); if(playing !== clips[best]){ playing = clips[best]; play(playing); } }
+    }, { threshold:[0, 0.25, 0.5, 0.75, 1] });
+    clips.forEach(function(v){ pick.observe(v); });
+
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) clips.forEach(pause); });
+  })();
+
+  /* decorative animations only run while they are on screen */
+  (function(){
+    var deco = [].slice.call(document.querySelectorAll('.fl, .petal, .bob, .bokeh i, .balloon'));
+    if(!deco.length || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ e.target.style.animationPlayState = e.isIntersecting ? 'running' : 'paused'; });
+    }, { rootMargin:'120px 0px', threshold:0 });
+    deco.forEach(function(el){ io.observe(el); });
   })();
 
   /* the message writes itself once */
