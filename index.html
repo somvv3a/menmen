@@ -246,6 +246,27 @@
   .grid .shot{aspect-ratio:1/1;margin:0}
   .js .grid .shot{transition-delay:calc(var(--i,0) * 45ms)}
 
+  /* ---------- the little videos ---------- */
+  .videos{padding:clamp(4px,1.5vw,12px) 0 0}
+  .vgrid{display:grid;grid-template-columns:repeat(2,1fr);direction:ltr;gap:clamp(8px,2.6vw,14px)}
+  @media (min-width:700px){ .vgrid{grid-template-columns:repeat(3,1fr)} }
+  .clip{
+    position:relative;display:block;aspect-ratio:3/4;margin:0;border-radius:clamp(12px,3.4vw,18px);overflow:hidden;
+    background:linear-gradient(165deg,#3a1322 0%,#241016 100%);
+    box-shadow:0 24px 44px -26px rgba(70,26,38,.65),0 2px 6px rgba(70,26,38,.12);
+    outline:1px solid rgba(212,175,106,.55);outline-offset:-5px;
+  }
+  .clip video{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+  .js .vgrid .clip{opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.75,.25,1)}
+  .js .vgrid.in .clip{opacity:1;transform:none}
+  .js .vgrid.in .clip:nth-child(2){transition-delay:.08s}
+  .js .vgrid.in .clip:nth-child(3){transition-delay:.16s}
+  .js .vgrid.in .clip:nth-child(4){transition-delay:.24s}
+  .js .vgrid.in .clip:nth-child(5){transition-delay:.32s}
+  .js .vgrid.in .clip:nth-child(6){transition-delay:.4s}
+  .js .vgrid.in .clip:nth-child(7){transition-delay:.48s}
+  @media (prefers-reduced-motion:reduce){ .js .vgrid .clip{opacity:1;transform:none;transition:none} }
+
   /* ---------- cake ---------- */
   .cake-wrap{display:flex;flex-direction:column;align-items:center;margin:clamp(6px,2vw,12px) 0 clamp(8px,2.5vw,14px)}
   .cake{position:relative;display:block;width:clamp(166px,50vw,214px);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -579,39 +600,6 @@
     font-family:"Amiri",serif;font-size:clamp(1rem,4.6vw,1.2rem);line-height:2;color:#f6e6d2;
   }
   .restart-row{display:flex;justify-content:center;margin:clamp(16px,4.5vw,26px) 0 0}
-  /* ---------- lock screen ---------- */
-  .lock{
-    position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;
-    background:
-      radial-gradient(900px 700px at 50% 18%, #fffaf2 0%, rgba(255,250,242,0) 66%),
-      linear-gradient(160deg,#fdf4e6 0%,#f8e3cb 55%,#f2d6bd 100%);
-    transition:opacity .6s ease,visibility .6s ease;
-  }
-  .lock.gone{opacity:0;visibility:hidden;pointer-events:none}
-  .lock-card{
-    width:min(320px,88vw);padding:clamp(22px,6vw,30px);border-radius:20px;text-align:center;
-    background:linear-gradient(165deg,#5f2739 0%,#4a1b2c 52%,#3a1322 100%);
-    border:1px solid rgba(212,175,106,.45);
-    box-shadow:0 30px 60px -30px rgba(58,19,34,.75),0 2px 0 rgba(255,255,255,.12) inset;
-    color:#f6e6d2;font-family:"Amiri",serif;
-  }
-  .lock-card .lk-heart{width:34px;height:34px;fill:#d0748d;margin:0 auto 10px;display:block;animation:beat 3s ease-in-out infinite}
-  .lock-card h2{margin:0 0 4px;font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:clamp(1.1rem,4.8vw,1.35rem);color:#fdf3e2}
-  .lock-sub{margin:0 0 16px;font-size:clamp(11px,3.2vw,13px);opacity:.72}
-  .lock-input{
-    width:100%;box-sizing:border-box;text-align:center;letter-spacing:.45em;text-indent:.45em;
-    font-size:22px;padding:12px 10px;border-radius:12px;direction:ltr;
-    border:1px solid rgba(212,175,106,.55);background:rgba(255,252,246,.96);color:#43262e;
-    font-family:"Amiri",serif;
-  }
-  .lock-input:focus{outline:2px solid rgba(212,175,106,.85);outline-offset:2px}
-  .lock-btn{
-    margin-top:12px;width:100%;padding:12px;border-radius:999px;border:1px solid rgba(212,175,106,.75);
-    background:linear-gradient(180deg,#f6e3c8,#e3c49a);color:#4a1b2c;
-    font-family:"Amiri",serif;font-size:clamp(14px,3.8vw,16px);cursor:pointer;-webkit-tap-highlight-color:transparent;
-  }
-  .lock-btn:active{transform:scale(.97)}
-  .lock-msg{margin:12px 0 0;min-height:1.5em;font-size:clamp(13px,3.6vw,15px);line-height:1.85;color:#f3c9a6}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .bgm{animation:none!important;opacity:1}
@@ -632,17 +620,6 @@
 </style>
 </head>
 <body>
-<div id="lock" class="lock" role="dialog" aria-modal="true" aria-label="الباسورد">
-  <div class="lock-card">
-    <svg class="lk-heart" aria-hidden="true"><use href="#heart"/></svg>
-    <h2>قبل ما تفتحي</h2>
-    <p class="lock-sub">اكتبي الباسورد اللي بعتهولك</p>
-    <input id="lockInput" class="lock-input" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="الباسورد">
-    <button id="lockBtn" class="lock-btn" type="button">افتحي</button>
-    <p id="lockMsg" class="lock-msg" role="status" aria-live="polite"></p>
-  </div>
-</div>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="heart" viewBox="0 0 24 24">
     <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -805,14 +782,15 @@
     <div class="sect-orn reveal" aria-hidden="true"><span></span><svg><use href="#sprig"/></svg><span></span></div>
 
     <div class="grid">
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ١" style="--i:0"><span class="fill" style="background-image:url(j1.jpg)" aria-hidden="true"></span><img src="j1.jpg" width="570" height="760" alt="" decoding="async"></figure>
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٢" style="--i:1"><span class="fill" style="background-image:url(j2.jpg)" aria-hidden="true"></span><img src="j2.jpg" width="570" height="760" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٣" style="--i:2"><span class="fill" style="background-image:url(j3.jpg)" aria-hidden="true"></span><img src="j3.jpg" width="570" height="760" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٤" style="--i:3"><span class="fill" style="background-image:url(j4.jpg)" aria-hidden="true"></span><img src="j4.jpg" width="760" height="428" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٥" style="--i:4"><span class="fill" style="background-image:url(j5.jpg)" aria-hidden="true"></span><img src="j5.jpg" width="570" height="760" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٦" style="--i:5"><span class="fill" style="background-image:url(j6.jpg)" aria-hidden="true"></span><img src="j6.jpg" width="570" height="760" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٧" style="--i:6"><span class="fill" style="background-image:url(j7.jpg)" aria-hidden="true"></span><img src="j7.jpg" width="760" height="428" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٨" style="--i:7"><span class="fill" style="background-image:url(j8.jpg)" aria-hidden="true"></span><img src="j8.jpg" width="760" height="570" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ١" style="--i:0"><span class="fill" style="background-image:url(n1.jpg)" aria-hidden="true"></span><img src="n1.jpg" width="1050" height="1400" alt="" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٢" style="--i:1"><span class="fill" style="background-image:url(n2.jpg)" aria-hidden="true"></span><img src="n2.jpg" width="1400" height="1050" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٣" style="--i:2"><span class="fill" style="background-image:url(n3.jpg)" aria-hidden="true"></span><img src="n3.jpg" width="1050" height="1400" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٤" style="--i:3"><span class="fill" style="background-image:url(n4.jpg)" aria-hidden="true"></span><img src="n4.jpg" width="1050" height="1400" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٥" style="--i:4"><span class="fill" style="background-image:url(n5.jpg)" aria-hidden="true"></span><img src="n5.jpg" width="1050" height="1400" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٦" style="--i:5"><span class="fill" style="background-image:url(n6.jpg)" aria-hidden="true"></span><img src="n6.jpg" width="1050" height="1400" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٧" style="--i:6"><span class="fill" style="background-image:url(n7.jpg)" aria-hidden="true"></span><img src="n7.jpg" width="1400" height="1050" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٨" style="--i:7"><span class="fill" style="background-image:url(n8.jpg)" aria-hidden="true"></span><img src="n8.jpg" width="788" height="1400" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="shot" role="button" tabindex="0" aria-label="صورة ٩" style="--i:8"><span class="fill" style="background-image:url(n9.jpg)" aria-hidden="true"></span><img src="n9.jpg" width="799" height="1400" alt="" loading="lazy" decoding="async"></figure>
     </div>
 
     <div class="since" aria-label="من ٧ أكتوبر ٢٠٢٦">
@@ -834,6 +812,19 @@
     <span class="fl bal" style="--s:24px;--o:.62;color:#d4af6a;--d:7.1s;--delay:-4.6s"><svg><use href="#balloon"/></svg></span>
     <span class="fl bal" style="--s:16px;--o:.55;color:#e18aa0;--d:6.2s;--delay:-5.4s"><svg><use href="#balloon"/></svg></span>
   </div>
+
+  <section class="videos" aria-label="فيديوهات">
+    <div class="sect-orn" aria-hidden="true"><span></span><svg><use href="#sprig"/></svg><span></span></div>
+    <div class="vgrid">
+      <div class="clip"><video src="v1.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="فيديو ١"></video></div>
+      <div class="clip"><video src="v2.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="فيديو ٢"></video></div>
+      <div class="clip"><video src="v3.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="فيديو ٣"></video></div>
+      <div class="clip"><video src="v4.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="فيديو ٤"></video></div>
+      <div class="clip"><video src="v5.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="فيديو ٥"></video></div>
+      <div class="clip"><video src="v6.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="فيديو ٦"></video></div>
+      <div class="clip"><video src="v7.mp4" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="فيديو ٧"></video></div>
+    </div>
+  </section>
 
   <section class="closing reveal">
     <div class="panel">
@@ -987,7 +978,6 @@
   /* the song: official YouTube player, started from the envelope tap */
   (function(){
     var VIDEO_ID = 'Pan1Fbez0jE';
-    var LIMIT_MS = 120000;                 // two minutes, then a gentle fade
     var intro = document.getElementById('intro');
     var btn = document.getElementById('bgmBtn');
     var bar = document.getElementById('playBar');
@@ -997,7 +987,7 @@
     if(!intro || !btn) return;
 
     var player = null, ready = false, userPaused = false, tapped = false;
-    var guard = null, limitTimer = null, finished = false;
+    var guard = null;
 
     function setPlayingUI(on){
       window.__songPlaying = !!on;
@@ -1015,29 +1005,6 @@
     function hideBar(){ if(bar) bar.classList.remove('show'); }
     function showBar(){ if(bar && !userPaused) bar.classList.add('show'); }
 
-    function clearLimit(){ if(limitTimer){ clearTimeout(limitTimer); limitTimer = null; } }
-    function startLimit(){
-      if(limitTimer) return;
-      limitTimer = setTimeout(limitHit, LIMIT_MS);
-    }
-    function limitHit(){
-      // fade the volume down over about three seconds, then stop
-      var v = 100;
-      var iv = setInterval(function(){
-        v -= 3;
-        if(v <= 0){
-          clearInterval(iv);
-          try{ player.pauseVideo(); }catch(e){}
-          try{ player.setVolume(100); }catch(e){}
-          finished = true;
-          clearLimit();
-          setPlayingUI(false);
-        } else {
-          try{ player.setVolume(v); }catch(e){}
-        }
-      }, 90);
-    }
-
     function tryPlay(){
       try{ player.playVideo(); }catch(e){}
       setTimeout(function(){                  // one more try if it did not take
@@ -1051,15 +1018,7 @@
       if(!ready || !player) return;
       userPaused = false;
       hideBar();
-      if(finished){                       // he asked for it again after the two minutes
-        finished = false;
-        clearLimit();
-        try{ player.setVolume(100); }catch(e){}
-        try{ player.seekTo(0, true); }catch(e){}
-        setTimeout(tryPlay, 350);
-      } else {
-        tryPlay();
-      }
+      tryPlay();
       clearTimeout(guard);
       guard = setTimeout(function(){
         var st = -1;
@@ -1071,8 +1030,6 @@
     window.__songReset = function(){
       if(!ready || !player) return;
       userPaused = true;
-      clearLimit();
-      finished = false;
       try{ player.pauseVideo(); }catch(e){}
       try{ player.seekTo(0, true); }catch(e){}
       setPlayingUI(false);
@@ -1080,8 +1037,6 @@
 
     window.__songRestart = function(){
       if(!ready || !player) return;
-      finished = false;
-      clearLimit();
       try{ player.seekTo(0, true); }catch(e){}
       try{ player.setVolume(100); }catch(e){}
       try{ player.playVideo(); }catch(e){}
@@ -1106,8 +1061,13 @@
         events: {
           onReady: onReady,
           onStateChange: function(e){
-            if(e.data === 1){ setPlayingUI(true); startLimit(); }
-            else if(e.data === 2 || e.data === 0){ setPlayingUI(false); }
+            if(e.data === 1){ setPlayingUI(true); }
+            else if(e.data === 0){                 // the end: start again quietly, no gap
+              try{ player.seekTo(0, true); }catch(err){}
+              try{ player.setVolume(100); }catch(err){}
+              try{ player.playVideo(); }catch(err){}
+            }
+            else if(e.data === 2){ setPlayingUI(false); }
           }
         }
       });
@@ -1170,11 +1130,6 @@
       if(!player || !ready){ tapped = true; return; }
       userPaused = false;
       hideBar();
-      if(finished){
-        finished = false;
-        clearLimit();
-        try{ player.seekTo(0, true); }catch(e){}
-      }
       try{ player.mute(); }catch(e){}
       try{ player.playVideo(); }catch(e){}
       try{ player.unMute(); }catch(e){}
@@ -1310,6 +1265,36 @@
     }, {passive:true});
   })();
 
+  /* the little videos: quiet, looping, only while they are on screen */
+  (function(){
+    var clips = [].slice.call(document.querySelectorAll('.clip video'));
+    if(!clips.length) return;
+    function play(v){
+      v.muted = true;                        // they never make a sound
+      try{ var p = v.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
+    }
+    function pause(v){ try{ v.pause(); }catch(e){} }
+    clips.forEach(function(v){ v.muted = true; v.loop = true; v.volume = 0; });
+    if(!('IntersectionObserver' in window)){ clips.forEach(play); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting && e.intersectionRatio >= 0.3) play(e.target);
+        else pause(e.target);
+      });
+    }, { threshold:[0, 0.3, 0.7] });
+    clips.forEach(function(v){ io.observe(v); });
+    var grids = [].slice.call(document.querySelectorAll('.vgrid'));
+    if(grids.length && 'IntersectionObserver' in window){
+      var gio = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); gio.unobserve(e.target); } });
+      }, { threshold:0.06, rootMargin:'0px 0px -8% 0px' });
+      grids.forEach(function(g){ gio.observe(g); });
+    } else { grids.forEach(function(g){ g.classList.add('in'); }); }
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden) clips.forEach(pause);
+    });
+  })();
+
   /* the message writes itself once */
   (function(){
     var msg = document.querySelector('.msg');
@@ -1383,6 +1368,8 @@
     io.observe(photos);
     var song = document.querySelector('.songsec');   // keep the floating buttons off the player too
     if(song) io.observe(song);
+    var vids = document.querySelector('.videos');    // ...and off the videos
+    if(vids) io.observe(vids);
   })();
 
   /* balloons that pop */
@@ -1470,41 +1457,6 @@
       var r = btn.getBoundingClientRect();
       if(window.__burst) window.__burst(r.left + r.width / 2, r.top + r.height / 2);
     });
-  })();
-
-  /* the little lock before the envelope */
-  (function(){
-    var lock = document.getElementById('lock');
-    var input = document.getElementById('lockInput');
-    var btn = document.getElementById('lockBtn');
-    var msg = document.getElementById('lockMsg');
-    if(!lock || !input || !btn || !msg) return;
-    var CODE = '5555';
-    var msgTimer = null;
-
-    function tryUnlock(){
-      var v = (input.value || '').replace(/[^0-9]/g, '');
-      if(v === CODE){
-        msg.textContent = '';
-        lock.classList.add('gone');
-        setTimeout(function(){ lock.style.display = 'none'; }, 700);
-        return;
-      }
-      msg.textContent = 'روحي قولي لاسماعيل بحبك الاول';
-      input.value = '';
-      clearTimeout(msgTimer);
-      msgTimer = setTimeout(function(){ msg.textContent = ''; }, 4500);
-      try{ input.focus(); }catch(e){}
-    }
-
-    btn.addEventListener('click', function(e){ e.preventDefault(); tryUnlock(); });
-    input.addEventListener('keydown', function(e){
-      if(e.key === 'Enter'){ e.preventDefault(); tryUnlock(); }
-    });
-    input.addEventListener('input', function(){
-      input.value = input.value.replace(/[^0-9]/g, '').slice(0, 4);
-    });
-    setTimeout(function(){ try{ input.focus(); }catch(e){} }, 500);
   })();
 
   /* days since 7 October 2026, counting live */
